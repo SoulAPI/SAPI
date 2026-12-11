@@ -4,6 +4,7 @@ import com.unfamoussoul.sapi.SAPI;
 import com.unfamoussoul.sapi.api.command.DynamicCommand;
 import com.unfamoussoul.sapi.api.config.ConfigHandler;
 import com.unfamoussoul.sapi.api.database.DatabaseHandler;
+import com.unfamoussoul.sapi.api.library.LibraryDependency;
 import com.unfamoussoul.sapi.api.web.WebListener;
 import com.unfamoussoul.sapi.locale.Locale;
 import org.bukkit.event.Listener;
@@ -87,6 +88,18 @@ public abstract class SAPIModule {
      */
     protected native ConfigHandler getConfigHandler(String configFile);
 
+    /**
+     * Подгрузить библиотеку (с транзитивными зависимостями) из указанных репозиториев
+     * и сразу добавить её в classpath модуля. Позволяет использовать {@code compileOnly}
+     * зависимости в рантайме.
+     * <p>
+     * Вызывайте в начале {@link #onEnable()} до кода, который ссылается на классы библиотеки.
+     * Код, использующий классы библиотеки, выносите в отдельные классы/методы - иначе
+     * JVM попытается слинковать ещё не загруженный класс и упадёт.
+     *
+     * @param dependency описание зависимости {@link LibraryDependency}
+     */
+    protected native void loadLibrary(@NotNull LibraryDependency dependency);
     /**
      * Получить Locale переменную. Обязательно используйте loadLocale(String... languages) перед этим!
      */
