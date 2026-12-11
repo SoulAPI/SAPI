@@ -21,7 +21,7 @@ repositories {
 
 dependencies {
     paperweight.canvasDevBundle("${canvas_version}")
-    implementation("io.javalin:javalin:${javalin_version}")
+    compileOnly("io.javalin:javalin:${javalin_version}")
 }
 
 java {
