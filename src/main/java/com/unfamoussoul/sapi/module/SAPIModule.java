@@ -5,6 +5,7 @@ import com.unfamoussoul.sapi.api.command.DynamicCommand;
 import com.unfamoussoul.sapi.api.config.ConfigHandler;
 import com.unfamoussoul.sapi.api.database.DatabaseHandler;
 import com.unfamoussoul.sapi.api.library.LibraryDependency;
+import com.unfamoussoul.sapi.api.scheduler.ModuleScheduler;
 import com.unfamoussoul.sapi.api.web.WebListener;
 import com.unfamoussoul.sapi.locale.Locale;
 import org.bukkit.event.Listener;
@@ -100,6 +101,16 @@ public abstract class SAPIModule {
      * @param dependency описание зависимости {@link LibraryDependency}
      */
     protected native void loadLibrary(@NotNull LibraryDependency dependency);
+
+    /**
+     * Получить шедулер модуля для регистрации задач (global/async/region/entity).
+     * Все задачи, зарегистрированные через него, автоматически отменяются при выгрузке
+     * модуля - чистить вручную в {@link #onDisable()} не нужно.
+     *
+     * @return {@link ModuleScheduler} модуля
+     */
+    public native ModuleScheduler getScheduler();
+
     /**
      * Получить Locale переменную. Обязательно используйте loadLocale(String... languages) перед этим!
      */
